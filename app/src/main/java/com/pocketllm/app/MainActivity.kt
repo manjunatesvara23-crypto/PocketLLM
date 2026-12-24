@@ -1,3 +1,8 @@
+@Composable
+fun PocketLLMHome() {
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PocketLLMHome() {
 package com.pocketllm.app
 
 import android.os.Bundle
