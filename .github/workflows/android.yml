@@ -31,6 +31,7 @@ jobs:
           sdkmanager --install "platforms;android-35"
           sdkmanager --install "build-tools;35.0.0"
           sdkmanager --install "ndk;27.2.12479018"
+          sdkmanager --install "cmake;3.22.1"
 
       - name: Build llama.cpp for Android
         run: |
