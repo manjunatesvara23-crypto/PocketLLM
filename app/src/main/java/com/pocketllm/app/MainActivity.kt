@@ -16,6 +16,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,6 +37,8 @@ fun PocketLLMHome() {
     var message by rememberSaveable { mutableStateOf("") }
     var modelName by rememberSaveable { mutableStateOf("") }
     var modelUri by rememberSaveable { mutableStateOf("") }
+    var engineStatus by rememberSaveable { mutableStateOf("Engine not checked") }
+    val scope = rememberCoroutineScope()
 
     val context = androidx.compose.ui.platform.LocalContext.current
 
@@ -89,6 +94,28 @@ fun PocketLLMHome() {
 
                 Spacer(Modifier.height(8.dp))
                 Text("Run AI models directly on your phone.")
+
+                Spacer(Modifier.height(12.dp))
+
+                Button(
+                    onClick = {
+                        scope.launch {
+                            engineStatus = "Checking engine..."
+                            engineStatus = try {
+                                withContext(Dispatchers.IO) {
+                                    NativeBridge.status()
+                                }
+                            } catch (e: Exception) {
+                                "Engine error: ${e.message}"
+                            }
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Check local engine")
+                }
+
+                Text(engineStatus)
 
                 Spacer(Modifier.height(24.dp))
 
