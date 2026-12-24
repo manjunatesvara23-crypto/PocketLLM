@@ -51,7 +51,6 @@ jobs:
             -DLLAMA_BUILD_EXAMPLES=OFF \
             -DLLAMA_BUILD_SERVER=OFF \
             -DLLAMA_BUILD_APP=OFF
-            -DLLAMA_BUILD_APP=OFF
 
           cmake --build third_party/llama.cpp/build-android --config Release --parallel 2
 
