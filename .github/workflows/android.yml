@@ -1,3 +1,6 @@
+            -DLLAMA_BUILD_SERVER=OFF
+            -DLLAMA_BUILD_SERVER=OFF \
+            -DLLAMA_BUILD_APP=OFF
 name: Build PocketLLM APK
 
 on:
